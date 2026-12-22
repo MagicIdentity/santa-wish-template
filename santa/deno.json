@@ -1,0 +1,10 @@
+{
+  "lock": false,
+  "importMap": "agent/importmap.json",
+  "fmt": { "lineWidth": 120, "exclude": ["agent/lib/DaemonKv.ts", "agent/lib/DaemonKv.test.ts"] },
+  "lint": {
+    "rules": {
+      "exclude": ["no-unversioned-import", "no-import-prefix"]
+    }
+  }
+}

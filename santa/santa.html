@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>A wish for your business, written by Magic</title>
+    <meta name="description"
+      content="Say what you wish for your business. Magic writes your letter to Santa and a Magic Agent answers with what Magic has already delivered.">
+    <link rel="webdaemon" href="santa.yml">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="santa.css">
+  </head>
+  <body>
+    <div class="snow" aria-hidden="true"></div>
+    <main class="desk">
+      <section class="letter" aria-label="Your letter to Santa">
+        <header class="letterhead">
+          <img src="assets/logo.png" alt="Magic" width="120" height="42">
+          <p class="post">North Pole Post<br><span>Christmas 2026</span></p>
+        </header>
+        <h1 id="greeting" class="hand">Dear Santa,</h1>
+        <div class="page">
+          <textarea id="letter" class="hand" maxlength="600" rows="5" spellcheck="false"
+            aria-label="Your letter"
+            placeholder="Press a button below and say what you wish for your business next year…"></textarea>
+          <span id="pen" class="pen" hidden aria-hidden="true">✎</span>
+        </div>
+        <p class="count"><span id="count">0</span> / 600</p>
+        <div class="seal" aria-hidden="true"><img src="assets/mark-seal.png" alt="" width="22" height="32"></div>
+      </section>
+
+      <section class="controls" aria-label="Controls">
+        <div class="buttons">
+          <button id="speak-en" class="primary" type="button">Speak in English</button>
+          <button id="speak-el" class="primary" type="button" lang="el">Μιλήστε ελληνικά</button>
+          <button id="clear" class="quiet" type="button">Clear</button>
+        </div>
+        <div class="meter" aria-hidden="true"><i id="level"></i></div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <p class="note">Your voice is sent to Magic to be written down and is not kept. Do not say personal
+          details. You can also type on the letter.</p>
+        <button id="send" class="send" type="button" hidden>Send to the workshop</button>
+      </section>
+
+      <section id="answer" class="answer" aria-label="What Magic has delivered" hidden>
+        <h2>What the workshop has already made</h2>
+        <p class="sub">Chosen for your letter by a Magic Agent, from work Magic has delivered.</p>
+        <ul id="wishes"></ul>
+        <p id="no-wish" class="empty" hidden>The workshop found no wish for a business in this letter. Say what
+          you would like your business to have next year, or ask us directly below.</p>
+
+        <div id="ask" class="ask">
+          <button id="ask-open" class="send" type="button">Ask Magic to contact me</button>
+          <form id="ask-form" hidden novalidate>
+            <label>Your name <input id="ask-name" type="text" maxlength="80" autocomplete="name" required></label>
+            <label>Work email <input id="ask-email" type="email" maxlength="120" autocomplete="email" required></label>
+            <label>Company <span class="opt">(optional)</span>
+              <input id="ask-company" type="text" maxlength="80" autocomplete="organization"></label>
+            <p class="sub">This sends Magic your name, your email, your company and the letter above. We use
+              them only to answer you.</p>
+            <button id="ask-send" class="send" type="submit">Send my request</button>
+          </form>
+          <p id="ask-status" class="ask-status" role="status" aria-live="polite"></p>
+        </div>
+        <p id="ask-done" class="thanks hand" hidden>Thank you. Someone from Magic will write to you.</p>
+        <p
+          class="more"><a href="https://magic-id.com">See what Magic Agents do for manufacturers and distributors</a></p>
+        <button id="again" class="quiet" type="button">Write another letter</button>
+      </section>
+
+      <section id="owner" class="owner" hidden aria-label="Owner">
+        <h2>Workshop switch</h2>
+        <p id="owner-status">Loading…</p>
+        <button id="owner-toggle" type="button" hidden></button>
+        <button id="owner-setup" type="button" hidden>Set up the request collection</button>
+      </section>
+    </main>
+    <footer>Merry Christmas from <a href="https://magic-id.com">Magic</a></footer>
+    <script type="module" src="santa.js"></script>
+  </body>
+</html>

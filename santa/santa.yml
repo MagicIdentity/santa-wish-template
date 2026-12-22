@@ -1,0 +1,41 @@
+title: A wish for your business
+
+# santa 0.2.0 (internal/apps/santa/docs/Santa_Spec_0.2.0.md).
+#
+# OPENED ON PURPOSE to callers with no token (DEPLOY_LESSONS 132; probe S0 on hq, 2026-12-22):
+# GET /version, POST /hear, POST /wish and POST /contact only, behind a switch that ships closed,
+# rate floors and three daily ceilings in tab code. Every /admin/ route checks the Magic token and
+# allows only this daemon's owner. The capabilities that spend money, write memory or alert the
+# owner are granted to this app's own source, never to `public`.
+
+scope:
+  manage:
+    description: Open or close the workshop and see today's counts
+  wish:
+    description: Speak or send a letter, or ask to be contacted, with no token
+  transcribe_audio:
+    description: Can write down what a visitor says, which the daemon's owner pays for
+  use_app_tools:
+    description: Can ask the Workshop Order Agent
+  write_memory:
+    description: Can store a visitor's request to be contacted
+  read_memory:
+    description: Can read whether the request collection is frozen
+  push:
+    description: Can alert the owner's devices that a request came in
+
+grant:
+  ${party}:
+    ${source}: manage transcribe_audio use_app_tools write_memory read_memory push
+  public:
+    - wish
+
+audience:
+  ${party}:
+    ${source}: manage
+
+tab:
+  v1:
+    src: agent/v1.ts
+    importmap: agent/importmap.json
+    ttl: 120
